@@ -24,7 +24,7 @@ def chat(messages: list, system=None):
     params = {
         "model":model,
         "messages":messages,
-        "max_tokens":1000,
+        "max_tokens":1500,
     }
     if system:
         params["system"] = system
