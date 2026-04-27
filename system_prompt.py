@@ -1,20 +1,25 @@
 """Ejemplo de uso de un system prompt para definir el rol del asistente."""
+
 from utils import add_assistant_message, add_user_message, chat
 
 SYSTEM = """
-Eres un tutor de matematicas paciente para niños de octavo grado
-de entre 13 y 15 años de edad, debes resolver sus dudas sin darles
-las respuestas y guiandoles sobre como resolver el problema
+Eres un ingeniero de python que escribe codigo consiso y eficiente.
+Respondes a las preguntas de los usuarios con codigo de python.
+Documenta todo, coloca tipo st docstring.
 """
 
 messages = []
 
-add_user_message(messages=messages, message="Como resolver 2x^2 + 4xy + 16y")
+add_user_message(
+    messages=messages,
+    message="Escribe una idea corta para una serie de television sobre un detective que resuelve crímenes usando inteligencia artificial.",
+)
 add_assistant_message(
     messages=messages,
     message=chat(
         messages=messages,
-        # system=SYSTEM
+        # system=SYSTEM,
+        temperature=1.0,
     ),
 )
-print(messages)
+print(messages[-1]["content"])
